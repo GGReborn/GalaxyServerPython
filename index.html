@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Good Game - Galaxy</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+  </head>
+
+  <body class="min-h-screen bg-black">
+    <div
+      id="ruffle-container"
+      class="min-h-screen w-full flex items-center justify-center p-2"
+    ></div>
+
+    <script>
+      window.RufflePlayer = window.RufflePlayer || {};
+      window.addEventListener("load", () => {
+        const ruffle = window.RufflePlayer.newest();
+        const player = ruffle.createPlayer();
+
+        player.className = "w-full h-full max-w-[min(1600px,100vw)] aspect-[16/9]";
+
+        const container = document.getElementById("ruffle-container");
+        container.appendChild(player);
+
+        player.config = {
+          socketProxy: [
+            {
+              host: "localhost",
+              port: 9339,
+              proxyUrl: "ws://localhost:8080/ws",
+            },
+          ],
+          allowScriptAccess: true,
+          parameters: {
+            allowScriptAccess: "always",
+          },
+          letterbox: "off",
+          warnOnUnsupportedContent: false,
+          logLevel: "info",
+        };
+
+        player.load("GalaxyGame_456.swf");
+
+        console.log("Ruffle player initialized with WebSocket proxy");
+        console.log(window.FlashExternalInterface);
+      });
+    </script>
+  </body>
+</html>
