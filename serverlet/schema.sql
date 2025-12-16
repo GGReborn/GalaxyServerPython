@@ -5,16 +5,29 @@ CREATE TABLE IF NOT EXISTS players (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(255) NOT NULL UNIQUE,
     email VARCHAR(255) NOT NULL,
+    email_validated BOOLEAN DEFAULT FALSE,
+    is_pay_user BOOLEAN DEFAULT FALSE,
     password_hash VARCHAR(255),
     faction_id INT DEFAULT 0,
     level INT DEFAULT 1,
+    `rank` INT DEFAULT 0,
     xp INT DEFAULT 0,
     premium INT DEFAULT 50,
+    honor INT DEFAULT 0,
+    activity_points INT DEFAULT 0,
+    fame_points INT DEFAULT 0,
+    num_friends INT DEFAULT 0,
+    current_honor DECIMAL(10,2) DEFAULT 0.00,
+    medals_gold INT DEFAULT 0,
+    medals_silver INT DEFAULT 0,
+    medals_bronze INT DEFAULT 0,
     tutorial_step INT DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX idx_username (username),
-    INDEX idx_email (email)
+    INDEX idx_email (email),
+    INDEX idx_rank (`rank`),
+    INDEX idx_honor (honor)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS stations (
@@ -27,25 +40,33 @@ CREATE TABLE IF NOT EXISTS stations (
     station_type INT DEFAULT 1,
     level INT DEFAULT 1,
     station_planet_skin INT DEFAULT 0,
+    tech_level INT DEFAULT 0,
+    shield_end_time BIGINT DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (player_id) REFERENCES players(id) ON DELETE CASCADE,
     INDEX idx_player_id (player_id),
-    INDEX idx_position (x, y)
+    INDEX idx_position (x, y),
+    INDEX idx_tech_level (tech_level)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS resources (
     id INT AUTO_INCREMENT PRIMARY KEY,
     station_id INT NOT NULL,
-    metal INT DEFAULT 10000,
-    energy INT DEFAULT 10000,
-    zetium INT DEFAULT 10000,
+    metal INT DEFAULT 9,
+    energy INT DEFAULT 1,
+    zetium INT DEFAULT 9,
     metal_max INT DEFAULT 50000,
     energy_max INT DEFAULT 50000,
     zetium_max INT DEFAULT 50000,
     kolloxit INT DEFAULT 0,
     iridium INT DEFAULT 0,
     shield INT DEFAULT 0,
+    population_in_use INT DEFAULT 0,
+    base_storage INT DEFAULT 10000,
+    metal_production_per_hour INT DEFAULT 0,
+    zetium_production_per_hour INT DEFAULT 0,
+    energy_production_per_hour INT DEFAULT 0,
     last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (station_id) REFERENCES stations(id) ON DELETE CASCADE,
     UNIQUE KEY unique_station (station_id)
@@ -126,10 +147,13 @@ CREATE TABLE IF NOT EXISTS units (
 CREATE TABLE IF NOT EXISTS unit_construction_queue (
     id INT AUTO_INCREMENT PRIMARY KEY,
     station_id INT NOT NULL,
+    slot INT DEFAULT 0,
     uwid INT NOT NULL,
     count INT NOT NULL,
     start_time BIGINT NOT NULL,
     end_time BIGINT NOT NULL,
+    progress_state INT DEFAULT 0,
+    ris_value INT DEFAULT 0,
     FOREIGN KEY (station_id) REFERENCES stations(id) ON DELETE CASCADE,
     INDEX idx_station_id (station_id),
     INDEX idx_end_time (end_time)
@@ -170,6 +194,7 @@ CREATE TABLE IF NOT EXISTS alliances (
     level INT DEFAULT 1,
     xp INT DEFAULT 0,
     honor INT DEFAULT 0,
+    fame INT DEFAULT 0,
     accept_requests BOOLEAN DEFAULT TRUE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (leader_id) REFERENCES players(id) ON DELETE CASCADE,
@@ -208,4 +233,15 @@ CREATE TABLE IF NOT EXISTS teasers (
     INDEX idx_active (active),
     INDEX idx_times (start_time, end_time),
     UNIQUE KEY unique_teaser (type, tid)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS online_time_rewards (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    player_id INT NOT NULL,
+    current_step INT DEFAULT 1,
+    time_left_seconds INT DEFAULT 300,
+    is_ready BOOLEAN DEFAULT FALSE,
+    last_updated BIGINT NOT NULL,
+    FOREIGN KEY (player_id) REFERENCES players(id) ON DELETE CASCADE,
+    UNIQUE KEY unique_player_reward (player_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

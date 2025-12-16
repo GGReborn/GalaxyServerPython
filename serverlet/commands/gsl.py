@@ -1,5 +1,6 @@
 import logging
 import json
+import time
 from protocol import SmartFoxServerProtocol
 import models
 
@@ -12,8 +13,12 @@ async def handle(params, room_id, session, ws=None):
     
     stations = await models.get_player_stations(user_id)
     
+    current_time = int(time.time())
     station_list_items = []
     for station in stations:
+        shield_end_time = station.get('shield_end_time', 0)
+        shield_seconds = max(0, shield_end_time - current_time)
+        
         station_data = {
             "ID": station['id'],
             "X": station['x'],
@@ -21,12 +26,8 @@ async def handle(params, room_id, session, ws=None):
             "OID": station['owner_id'],
             "SN": station['name'],
             "L": station['level'],
-            "SPS": station['station_planet_skin'],
-            "T": station['station_type'],
-            "F": 0,
-            "BN": station['name'],
-            "PID": station['player_id'],
-            "SID": station['id']
+            "SPS": shield_seconds,
+            "T": station['station_type']
         }
         station_list_items.append(station_data)
     

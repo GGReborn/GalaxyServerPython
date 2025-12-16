@@ -31,18 +31,44 @@ async def handle(params, room_id, session, ws=None):
             logger.error(f"No station found for user {user_id}")
             return None
     
+    owner_id = station['owner_id']
+    owner = await models.get_player_by_id(owner_id)
+    if not owner:
+        owner = {
+            'id': owner_id,
+            'username': username,
+            'level': 1,
+            'rank': 0,
+            'honor': 0,
+            'activity_points': 0,
+            'fame_points': 0,
+            'num_friends': 0,
+            'current_honor': 0.0,
+            'medals_gold': 0,
+            'medals_silver': 0,
+            'medals_bronze': 0,
+            'faction_id': faction_id
+        }
+    
     resources = await models.get_station_resources(station_id)
     if not resources:
         resources = {
-            'metal': 10000,
-            'energy': 10000,
-            'zetium': 10000,
+            'metal': 9,
+            'energy': 1,
+            'zetium': 9,
             'kolloxit': 0,
             'iridium': 0,
             'shield': 0
         }
     
     building_grounds = await models.get_station_grounds(station_id)
+    
+    if not building_grounds:
+        logger.warning(f"No building grounds found for station {station_id}, creating default ground")
+        next_oid = await models.get_next_building_oid(station_id)
+        await models.create_building_ground(station_id, 200, next_oid, 200, 200, 0)
+        building_grounds = await models.get_station_grounds(station_id)
+    
     bg_list = []
     for bg in building_grounds:
         bg_list.append({
@@ -67,14 +93,17 @@ async def handle(params, room_id, session, ws=None):
         })
     
     construction_queue = await models.get_construction_queue(station_id)
-    sl_list = []
-    for item in construction_queue:
-        sl_list.append({
-            "WID": item['wid'],
-            "SLOT": item['slot'],
-            "ET": item['end_time'],
-            "CT": item['start_time']
-        })
+    
+    player = await models.get_player_by_id(owner_id)
+    tutorial_step = player.get('tutorial_step', 0) if player else 0
+    
+    oidl = await models.build_construction_slots_oidl(construction_queue, tutorial_step)
+    
+    
+    import time
+    current_time = int(time.time())
+    shield_end_time = station.get('shield_end_time', 0)
+    shield_seconds = max(0, shield_end_time - current_time)
     
     station_data = {
         "T": station['station_type'],
@@ -86,36 +115,49 @@ async def handle(params, room_id, session, ws=None):
                 "OID": station['owner_id'],
                 "SN": station['name'],
                 "L": station['level'],
-                "SPS": station['station_planet_skin'],
+                "SPS": shield_seconds,
                 "T": station['station_type']
             },
             "O": {
-                "PID": user_id,
-                "PN": username,
-                "F": faction_id,
-                "A": 0,
-                "AI": 0,
-                "AN": ""
+                "OID": owner['id'],
+                "N": owner['username'],
+                "L": owner.get('level', 1),
+                "R": owner.get('rank', 0),
+                "H": owner.get('honor', 0),
+                "PA": owner.get('activity_points', 0),
+                "CF": owner.get('fame_points', 0),
+                "BA": owner.get('num_friends', 0),
+                "AID": -1,
+                "AR": 0,
+                "AN": "",
+                "ACF": 0,
+                "F": owner.get('faction_id', 0),
+                "CH": float(owner.get('current_honor', 0.0)),
+                "MC": [
+                    owner.get('medals_gold', 0),
+                    owner.get('medals_silver', 0),
+                    owner.get('medals_bronze', 0)
+                ],
+                "SP": []
             },
             "BD": bd_list,
             "BG": bg_list,
             "stl": {
-                "TL": 1
+                "TL": station.get('tech_level', 0)
             },
             "S": {
-                "SPS": station['station_planet_skin']
+                "SPS": shield_seconds
             },
             "scl": {
-                "SL": sl_list
+                "OIDL": oidl
             }
         },
         "grc": {
-            "M": resources['metal'],
+            "SID": station_id,
+            "T": resources['metal'],
+            "S": resources['zetium'],
             "E": resources['energy'],
-            "X": resources['zetium'],
-            "K": resources['kolloxit'],
-            "I": resources['iridium'],
-            "SH": resources['shield']
+            "P": resources.get('population_in_use', 0)
         }
     }
 

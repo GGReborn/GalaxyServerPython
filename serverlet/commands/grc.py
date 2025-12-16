@@ -13,21 +13,20 @@ async def handle(params, room_id, session, ws=None):
     res = await models.get_station_resources(station_id)
     if not res:
         res = {
-            'metal': 10000,
-            'energy': 10000,
-            'zetium': 10000,
+            'metal': 9,
+            'energy': 1,
+            'zetium': 9,
             'kolloxit': 0,
             'iridium': 0,
             'shield': 0
         }
     
     resources = json.dumps({
-        "M": res['metal'],
+        "SID": station_id,
+        "T": res['metal'],
+        "S": res['zetium'],
         "E": res['energy'],
-        "X": res['zetium'],
-        "K": res['kolloxit'],
-        "I": res['iridium'],
-        "SH": res['shield']
+        "P": res.get('population_in_use', 0)
     })
     response = SmartFoxServerProtocol.create_extension_response(
         'grc', room_id, 0, [resources]

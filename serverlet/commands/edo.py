@@ -34,9 +34,9 @@ async def handle(params, room_id, session, ws=None):
         resources = await models.get_station_resources(station_id)
         if not resources:
             resources = {
-                'metal': 10000,
-                'energy': 10000,
-                'zetium': 10000,
+                'metal': 9,
+                'energy': 1,
+                'zetium': 9,
                 'kolloxit': 0,
                 'iridium': 0,
                 'shield': 0
@@ -51,25 +51,30 @@ async def handle(params, room_id, session, ws=None):
         resources = await models.get_station_resources(station_id)
         if not resources:
             resources = {
-                'metal': 10000,
-                'energy': 10000,
-                'zetium': 10000,
+                'metal': 9,
+                'energy': 1,
+                'zetium': 9,
                 'kolloxit': 0,
                 'iridium': 0,
                 'shield': 0
             }
         
         response_data = {
-            "DO": {
-                "OID": oid
+            "O": {
+                "OID": oid,
+                "WID": building['wid'],
+                "X": building['x'],
+                "Y": building['y'],
+                "R": building.get('r', 0),
+                "L": building['level'],
+                "HP": 0
             },
             "grc": {
-                "M": resources['metal'],
+                "SID": station_id,
+                "T": resources['metal'],
+                "S": resources['zetium'],
                 "E": resources['energy'],
-                "X": resources['zetium'],
-                "K": resources['kolloxit'],
-                "I": resources['iridium'],
-                "SH": resources['shield']
+                "P": resources.get('population_in_use', 0)
             }
         }
         

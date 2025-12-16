@@ -26,7 +26,8 @@ async def handle(params, room_id, session, ws=None):
                 "MO": {
                     "OID": object_id,
                     "X": x,
-                    "Y": y
+                    "Y": y,
+                    "R": r
                 }
             })
         except (json.JSONDecodeError, KeyError, ValueError) as e:

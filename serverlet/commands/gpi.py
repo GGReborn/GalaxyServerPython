@@ -13,17 +13,21 @@ async def handle(params, room_id, session, ws=None):
     if not player:
         username = session.get('username', 'Guest')
         email = f'{username.lower()}@galaxy.local'
+        email_validated = False
+        is_pay_user = False
     else:
         username = player['username']
         email = player['email']
+        email_validated = player.get('email_validated', False)
+        is_pay_user = player.get('is_pay_user', False)
     
     gpi_data = {
         "UID": user_id,
         "PID": user_id,
         "PN": username,
         "E": email,
-        "V": True,
-        "PU": False
+        "V": email_validated,
+        "PU": is_pay_user
     }
     gpi_json = json.dumps(gpi_data)
     response = SmartFoxServerProtocol.create_extension_response(

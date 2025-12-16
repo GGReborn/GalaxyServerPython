@@ -1,5 +1,6 @@
 import logging
 import json
+import time
 from protocol import SmartFoxServerProtocol
 import models
 
@@ -20,18 +21,24 @@ async def handle(params, room_id, session, ws=None):
                 logger.info(f"Creating new player: {username}")
                 user_id = await models.create_player(username, email, password, tutorial_step=0)
                 
-                station_id = await models.create_station(user_id, f"{username}'s Station", user_id)
+                current_time = int(time.time())
+                shield_duration = 72 * 3600
+                shield_end_time = current_time + shield_duration
+                
+                station_id = await models.create_station(user_id, f"{username}'s Station", user_id, shield_end_time=shield_end_time)
                 await models.create_station_resources(station_id)
                 
-                # Create HQ ground (WID 200 from items.xml) and HQ building (WID 14000 level 1)
                 await models.create_building_ground(station_id, 200, 1, 200, 200, 0)
-                await models.create_building(station_id, 14000, 1, 200, 200, 0, 1)
                 
-                # Create empty ground for tutorial (WID 201)
-                await models.create_building_ground(station_id, 201, 2, 200, 209, 0)
+                await models.create_building(station_id, 14000, 2, 202, 210, 0, 1)
+                
+                await models.create_building(station_id, 11000, 3, 200, 210, 0, 1)
+                await models.create_building(station_id, 11000, 4, 207, 210, 0, 1)
                 
                 logger.info(f"New player created with tutorial_step=0: {username} (ID: {user_id})")
-                logger.info(f"Created HQ (WID 14000) on ground 200, empty ground 201 for tutorial")
+                logger.info(f"Created ground (WID 200) at (200,200), HQ (WID 14000) at (202,210)")
+                logger.info(f"Created 2 Habitat modules (WID 11000) at (200,210) and (207,210)")
+                logger.info(f"Set 72-hour shield protection until timestamp {shield_end_time}")
             else:
                 logger.info(f"Player already exists: {username}")
                 user_id = player['id']

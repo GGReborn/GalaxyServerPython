@@ -1,12 +1,7 @@
 $BaseUrl = "https://files.goodgamestudios.com/loader/galaxy"
 
 $Urls = @(
-  "itemAssets/BuildingUI/Production/Population/BuildingUI_Production_Population_1_2.swf",
-  "itemAssets/BuildingUI/Resource/Titan/BuildingUI_Resource_Titan_1_3.swf",
-  "itemAssets/BuildingUI/Resource/Silicon/BuildingUI_Resource_Silicon_1_3.swf",
-  "itemAssets/BuildingUI/Resource/Energy/BuildingUI_Resource_Energy_1_2.swf",
-  "itemAssets/BuildingUI/Storage/Resource/BuildingUI_Storage_Resource_1_4.swf",
-  "itemAssets/BuildingUI/Basic/Spaceport/BuildingUI_Basic_Spaceport_1_2.swf"
+  "itemAssets/Tube/Building/With_Connection_To_Left/Size_1/Tube_Building_With_Connection_To_Left_Size_1_Tube_1.swf"
 )
 
 foreach ($path in $Urls) {
