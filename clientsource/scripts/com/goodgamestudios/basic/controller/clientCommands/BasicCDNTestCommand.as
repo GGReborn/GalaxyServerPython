@@ -13,13 +13,13 @@ package com.goodgamestudios.basic.controller.clientCommands
    public class BasicCDNTestCommand extends SimpleCommand
    {
       
-      private const CD_NETWORKS:String = "http://cdnwtest.goodgamestudios.com";
+      private const CD_NETWORKS:String = "https://cdnwtest.ggreborn.net";
       
-      private const AKAMAI:String = "http://files-ak.goodgamestudios.com";
+      private const AKAMAI:String = "https://files-ak.ggreborn.net";
       
-      private const LEASEWEB_FILESERVER:String = "http://files.goodgamestudios.com";
+      private const LEASEWEB_FILESERVER:String = "https://files.ggreborn.net";
       
-      private const CLOUDFRONT:String = "http://files-cl.goodgamestudios.com";
+      private const CLOUDFRONT:String = "https://files-cl.ggreborn.net";
       
       private var envGlobals:IEnvironmentGlobals;
       
@@ -33,7 +33,7 @@ package com.goodgamestudios.basic.controller.clientCommands
       override public function execute(param1:Object = null) : void
       {
          var _loc2_:String = null;
-         var _loc3_:Number = NaN;
+         var _loc3_:Number = Number(NaN);
          if(param1)
          {
             this.envGlobals = param1 as IEnvironmentGlobals;

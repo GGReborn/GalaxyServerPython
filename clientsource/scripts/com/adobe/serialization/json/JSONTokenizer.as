@@ -120,7 +120,7 @@ package com.adobe.serialization.json
       final private function readString() : JSONToken
       {
          var _loc3_:int = 0;
-         var _loc4_:int = 0;
+         var _loc4_:* = 0;
          var _loc1_:int = this.loc;
          while(true)
          {

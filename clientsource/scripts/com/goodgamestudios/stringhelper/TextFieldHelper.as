@@ -397,7 +397,7 @@ package com.goodgamestudios.stringhelper
             _loc19_.appendText(_loc13_.text);
             if(_loc19_.width >= param3)
             {
-               _loc22_ = int(_loc18_.length - 1);
+               _loc22_ = _loc18_.length - 1;
                _loc23_ = new Array();
                _loc19_.text = "";
                _loc19_.width = 0;
@@ -405,7 +405,7 @@ package com.goodgamestudios.stringhelper
                {
                   _loc23_.push(_loc18_.pop());
                   _loc19_.appendText(_loc23_[_loc23_.length - 1].text);
-                  _loc22_ = int(_loc18_.length - 1);
+                  _loc22_ = _loc18_.length - 1;
                }
                _loc6_.push(_loc18_);
                _loc18_ = _loc23_.slice(0);

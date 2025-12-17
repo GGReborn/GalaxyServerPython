@@ -419,9 +419,9 @@ package com.goodgamestudios.graphics.utils
       public static function hexFromComponents(param1:uint, param2:uint, param3:uint) : uint
       {
          var _loc4_:uint = 0;
-         _loc4_ = uint(_loc4_ + (param1 << 16));
-         _loc4_ = uint(_loc4_ + (param2 << 8));
-         return _loc4_ + param3;
+         _loc4_ = _loc4_ + (param1 << 16);
+         _loc4_ = _loc4_ + (param2 << 8);
+         return uint(_loc4_ + param3);
       }
       
       public static function getARGB(param1:uint) : Object
@@ -441,9 +441,9 @@ package com.goodgamestudios.graphics.utils
       public static function setARGB(param1:Number, param2:Number, param3:Number, param4:Number) : uint
       {
          var _loc5_:uint = 0;
-         _loc5_ = uint(_loc5_ + (param1 << 24));
-         _loc5_ = uint(_loc5_ + (param2 << 16));
-         _loc5_ = uint(_loc5_ + (param3 << 8));
+         _loc5_ = _loc5_ + (param1 << 24);
+         _loc5_ = _loc5_ + (param2 << 16);
+         _loc5_ = _loc5_ + (param3 << 8);
          return uint(_loc5_ + param4);
       }
       

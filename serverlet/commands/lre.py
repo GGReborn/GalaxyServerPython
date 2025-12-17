@@ -28,12 +28,15 @@ async def handle(params, room_id, session, ws=None):
                 station_id = await models.create_station(user_id, f"{username}'s Station", user_id, shield_end_time=shield_end_time)
                 await models.create_station_resources(station_id)
                 
-                await models.create_building_ground(station_id, 200, 1, 200, 200, 0)
+                await models.create_building_ground(station_id, 200, 1, 200, 200, 0) # Galaxy
                 
-                await models.create_building(station_id, 14000, 2, 202, 210, 0, 1)
-                
-                await models.create_building(station_id, 11000, 3, 200, 210, 0, 1)
-                await models.create_building(station_id, 11000, 4, 207, 210, 0, 1)
+                await models.create_building(station_id, 15000, 1, 205, 221, 0, 1) # Portal
+                await models.create_building(station_id, 14000, 2, 202, 210, 0, 1) # Hq
+                await models.create_building(station_id, 13000, 3, 200, 221, 0, 1) # Unit
+                await models.create_building(station_id, 10015, 4, 205, 199, 0, 1) # Silicon
+                await models.create_building(station_id, 10000, 5, 200, 200, 0, 1) # Titan
+                await models.create_building(station_id, 11000, 6, 200, 210, 0, 1) # Laser
+                await models.create_building(station_id, 11000, 7, 207, 210, 0, 1) # Laser
                 
                 logger.info(f"New player created with tutorial_step=0: {username} (ID: {user_id})")
                 logger.info(f"Created ground (WID 200) at (200,200), HQ (WID 14000) at (202,210)")

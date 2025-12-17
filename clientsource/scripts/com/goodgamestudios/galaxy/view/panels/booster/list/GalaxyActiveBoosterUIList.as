@@ -79,7 +79,7 @@ package com.goodgamestudios.galaxy.view.panels.booster.list
       {
          var _loc1_:AActiveBoosterListItem = null;
          var _loc3_:Number = NaN;
-         var _loc2_:int = int(this.itemRenders.length - 1);
+         var _loc2_:* = int(this.itemRenders.length - 1);
          while(_loc2_ > DEFAULT_ITEM_COUNT - 1)
          {
             if(_loc2_ <= MAX_VISIBLE_ITEMS)

@@ -230,11 +230,11 @@ package com.goodgamestudios.galaxy.view.panels
       
       protected function zSortButtons(param1:MovieClip) : void
       {
-         var _loc2_:int = 0;
+         var _loc2_:* = 0;
          var _loc3_:SortButtonVO = null;
          if(this.zSortButtonList.length > 0 && param1 && param1 is MovieClip)
          {
-            _loc2_ = int(this.zSortButtonList.length - 1);
+            _loc2_ = this.zSortButtonList.length - 1;
             while(_loc2_ > 0)
             {
                _loc3_ = this.zSortButtonList[_loc2_];

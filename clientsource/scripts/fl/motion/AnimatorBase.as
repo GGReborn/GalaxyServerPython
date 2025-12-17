@@ -166,7 +166,7 @@ package fl.motion
                }
                if(_loc5_ >= param2.spanStart && _loc5_ <= param2.spanEnd)
                {
-                  _loc6_ = param2.motionArray ? _loc5_ : _loc5_ - param2.spanStart;
+                  _loc6_ = param2.motionArray ? _loc5_ : int(_loc5_ - param2.spanStart);
                   if(!param2.isPlaying)
                   {
                      param2.play(_loc6_,param3);

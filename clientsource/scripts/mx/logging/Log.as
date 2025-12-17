@@ -97,7 +97,7 @@ package mx.logging
          var _loc2_:Array = null;
          var _loc3_:ILogger = null;
          var _loc4_:String = null;
-         var _loc5_:int = 0;
+         var _loc5_:* = 0;
          var _loc6_:String = null;
          if(param1)
          {
@@ -180,7 +180,7 @@ package mx.logging
                return true;
             }
             _loc5_ = param1.length;
-            _loc5_ = _loc5_ < 0 ? (_loc5_) : _loc5_ - 1;
+            _loc5_ = _loc5_ < 0 ? (_loc5_) : int(_loc5_ - 1);
             if(param1.substring(0,_loc5_) == _loc4_.substring(0,_loc5_))
             {
                return true;

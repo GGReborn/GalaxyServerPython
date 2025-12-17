@@ -15,7 +15,7 @@ package com.google.analytics.core
       
       public static function generateHash(param1:String) : int
       {
-         var _loc4_:int = 0;
+         var _loc4_:* = 0;
          var _loc5_:int = 0;
          var _loc2_:* = 1;
          var _loc3_:* = 0;
@@ -42,7 +42,7 @@ package com.google.analytics.core
       {
          var _loc5_:int = 0;
          var _loc6_:int = 0;
-         var _loc7_:int = 0;
+         var _loc7_:* = 0;
          if(param1 == "")
          {
             return "";

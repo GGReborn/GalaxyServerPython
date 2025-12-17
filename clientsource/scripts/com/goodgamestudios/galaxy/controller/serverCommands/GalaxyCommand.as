@@ -73,7 +73,7 @@ package com.goodgamestudios.galaxy.controller.serverCommands
       
       private function checkForEvent(param1:int) : void
       {
-         var _loc2_:* = param1;
+         var _loc2_:int = param1;
          switch(0)
          {
          }

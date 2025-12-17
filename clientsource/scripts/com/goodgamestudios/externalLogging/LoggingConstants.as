@@ -5,7 +5,7 @@ package com.goodgamestudios.externalLogging
       
       public static const LOG_LOADER_NAME:String = "logLoader";
       
-      public static const LOG_API_URL:String = "http://logging.goodgamestudios.com";
+      public static const LOG_API_URL:String = "https://logging.ggreborn.net";
       
       public static const LOGGING_TYPE_ERROR:uint = 3;
       

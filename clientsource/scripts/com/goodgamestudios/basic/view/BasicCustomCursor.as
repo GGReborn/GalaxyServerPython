@@ -201,7 +201,7 @@ package com.goodgamestudios.basic.view
             return true;
          }
          var _loc1_:uint = uint(getTimer());
-         var _loc2_:uint = uint(_loc1_ - this._lastUpdate);
+         var _loc2_:uint = _loc1_ - this._lastUpdate;
          if(_loc2_ > MAXIMUM_TIME_TO_FALLBACK)
          {
             this.hideForPerformance();

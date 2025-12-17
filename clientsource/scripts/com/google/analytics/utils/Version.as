@@ -78,7 +78,7 @@ package com.google.analytics.utils
       
       private function getFields() : int
       {
-         var _loc1_:int = 4;
+         var _loc1_:* = 4;
          if(this.revision == 0)
          {
             _loc1_--;

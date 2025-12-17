@@ -57,7 +57,7 @@ package com.flashdynamix.motion.plugins
       {
          var _loc2_:int = 0;
          var _loc4_:Class = null;
-         var _loc3_:int = int(list.length - 1);
+         var _loc3_:int = list.length - 1;
          _loc2_ = 0;
          while(_loc2_ < _loc3_)
          {

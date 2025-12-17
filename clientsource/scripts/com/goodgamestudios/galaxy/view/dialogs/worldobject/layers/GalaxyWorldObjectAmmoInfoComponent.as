@@ -78,7 +78,7 @@ package com.goodgamestudios.galaxy.view.dialogs.worldobject.layers
          {
             return;
          }
-         var _loc2_:int = this.currentIndex;
+         var _loc2_:* = this.currentIndex;
          switch(param1.target)
          {
             case this.component.btn_right:

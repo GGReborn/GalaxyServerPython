@@ -29,7 +29,7 @@ package com.goodgamestudios.galaxy.world.objects.tube
             _loc1_ = this.PVE_SUFFIX;
          }
          var _loc2_:int = Math.max(this.tubeVO.height,this.tubeVO.width);
-         var _loc3_:int = 0;
+         var _loc3_:* = 0;
          while(_loc3_ < _loc2_)
          {
             if(this.tubeVO.directionLeft && _loc3_ == 0)

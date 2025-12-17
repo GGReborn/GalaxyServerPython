@@ -53,7 +53,7 @@ package com.goodgamestudios.observer
       
       public function notify(param1:Number) : void
       {
-         var _loc2_:int = int(this.observerData.length - 1);
+         var _loc2_:* = int(this.observerData.length - 1);
          while(_loc2_ >= 0)
          {
             this.observerData[_loc2_].update(param1);

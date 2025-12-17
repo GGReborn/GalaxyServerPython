@@ -43,7 +43,7 @@ package com.goodgamestudios.galaxy.model.components.globalinventory
       
       public function parseGIG(param1:Object) : void
       {
-         var _loc2_:int = 0;
+         var _loc2_:* = 0;
          var _loc5_:int = 0;
          var _loc6_:int = 0;
          var _loc7_:Array = null;

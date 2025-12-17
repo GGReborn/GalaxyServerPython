@@ -63,7 +63,7 @@ package com.goodgamestudios.galaxy.view.dialogs.worldobject.layers
       override protected function onClick(param1:MouseEvent) : void
       {
          super.onClick(param1);
-         var _loc2_:int = this.currentIndex;
+         var _loc2_:* = this.currentIndex;
          switch(param1.target)
          {
             case this.component.btn_right:

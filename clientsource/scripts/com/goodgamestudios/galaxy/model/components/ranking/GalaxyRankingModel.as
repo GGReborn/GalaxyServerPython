@@ -53,7 +53,7 @@ package com.goodgamestudios.galaxy.model.components.ranking
       {
          var _loc3_:Object = null;
          var _loc4_:RankingPlayerEntryVO = null;
-         var _loc2_:int = int(param1.SR);
+         var _loc2_:* = int(param1.SR);
          this._playerRankingEntries = new Vector.<RankingPlayerEntryVO>();
          this._playerStartRank = _loc2_;
          this._playerRankingIsEndOfList = param1.EOL;
@@ -91,7 +91,7 @@ package com.goodgamestudios.galaxy.model.components.ranking
       {
          var _loc3_:Object = null;
          var _loc4_:RankingAllianceVO = null;
-         var _loc2_:int = int(param1.SR);
+         var _loc2_:* = int(param1.SR);
          this._allianceStartRank = _loc2_;
          this._allianceRankingEntries = new Vector.<RankingAllianceVO>();
          this._allianceRankingIsEndOfList = param1.EOL;

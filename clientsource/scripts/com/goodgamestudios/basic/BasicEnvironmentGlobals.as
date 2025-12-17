@@ -151,7 +151,7 @@ package com.goodgamestudios.basic
       
       private static var _customCDN:CDN = CDN.None;
       
-      private static const URL_PROTOCOL:String = "http://";
+      private static const URL_PROTOCOL:String = "https://";
       
       private var _userTunnelActive:Boolean = true;
       

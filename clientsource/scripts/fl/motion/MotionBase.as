@@ -146,7 +146,7 @@ package fl.motion
          {
             return null;
          }
-         var _loc3_:int = param1;
+         var _loc3_:* = param1;
          while(_loc3_ > 0)
          {
             _loc4_ = this.keyframes[_loc3_];

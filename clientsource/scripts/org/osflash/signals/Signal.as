@@ -35,7 +35,7 @@ package org.osflash.signals
       public function set valueClasses(param1:Array) : void
       {
          this._valueClasses = param1 ? param1.slice() : [];
-         var _loc2_:int = int(this._valueClasses.length);
+         var _loc2_:* = int(this._valueClasses.length);
          while(_loc2_--)
          {
             if(!(this._valueClasses[_loc2_] is Class))

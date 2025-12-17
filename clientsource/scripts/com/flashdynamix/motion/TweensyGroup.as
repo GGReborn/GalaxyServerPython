@@ -405,13 +405,13 @@ package com.flashdynamix.motion
       {
          var _loc4_:TweensyTimeline = null;
          var _loc5_:int = 0;
-         var _loc6_:int = 0;
+         var _loc6_:* = 0;
          var _loc3_:Array = map[param1];
          if(this.lazyMode)
          {
             if(_loc3_)
             {
-               _loc6_ = _loc5_ = int(_loc3_.length - 1);
+               _loc6_ = _loc5_ = _loc3_.length - 1;
                while(_loc6_ >= 0)
                {
                   _loc4_ = _loc3_[_loc6_];
@@ -450,12 +450,12 @@ package com.flashdynamix.motion
          var _loc4_:TweensyTimeline = null;
          var _loc5_:Array = null;
          var _loc6_:int = 0;
-         var _loc7_:int = 0;
+         var _loc7_:* = 0;
          var _loc3_:Array = map[param1];
          if(_loc3_)
          {
             _loc5_ = [param1].concat(rest);
-            _loc7_ = _loc6_ = int(_loc3_.length - 1);
+            _loc7_ = _loc6_ = _loc3_.length - 1;
             while(_loc7_ >= 0)
             {
                _loc4_ = _loc3_[_loc7_];

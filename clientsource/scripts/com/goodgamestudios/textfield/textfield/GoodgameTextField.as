@@ -288,7 +288,7 @@ package com.goodgamestudios.textfield.textfield
                _loc3_ = 0;
                if(_loc2_.localizationVOList.length > _loc2_.maxChilds)
                {
-                  _loc3_ = uint(_loc2_.localizationVOList.length - _loc2_.maxChilds);
+                  _loc3_ = _loc2_.localizationVOList.length - _loc2_.maxChilds;
                }
                while(_loc3_ < _loc2_.localizationVOList.length)
                {

@@ -1,7 +1,7 @@
 $BaseUrl = "https://files.goodgamestudios.com/loader/galaxy"
 
 $Urls = @(
-  "itemAssets/Tube/Building/With_Connection_To_Left/Size_1/Tube_Building_With_Connection_To_Left_Size_1_Tube_1.swf"
+  "itemAssets/misc/StorageBuildingAssets_3.swf"
 )
 
 foreach ($path in $Urls) {

@@ -9,7 +9,7 @@ package com.goodgamestudios.misc
    public class SupportUtil
    {
       
-      public static const GGS_SUPPORT_URL:String = "http://support.goodgamestudios.com/";
+      public static const GGS_SUPPORT_URL:String = "https://support.ggreborn.net/";
       
       public function SupportUtil()
       {

@@ -25,7 +25,7 @@ package mx.utils
          {
             _loc2_++;
          }
-         var _loc3_:int = param1.length - 1;
+         var _loc3_:* = int(param1.length - 1);
          while(isWhitespace(param1.charAt(_loc3_)))
          {
             _loc3_--;

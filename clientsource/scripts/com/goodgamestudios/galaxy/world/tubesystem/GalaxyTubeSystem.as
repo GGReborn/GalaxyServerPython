@@ -529,7 +529,7 @@ package com.goodgamestudios.galaxy.world.tubesystem
          _loc5_ += "_Size_" + _loc4_ + "_Tube";
          param3.height = _loc4_;
          param3.tubeClipClassName = _loc5_;
-         return param1 + _loc4_;
+         return int(param1 + _loc4_);
       }
       
       public function addBuildingTubes() : void

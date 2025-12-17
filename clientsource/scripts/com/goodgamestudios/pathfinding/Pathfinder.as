@@ -85,11 +85,11 @@ package com.goodgamestudios.pathfinding
                      {
                         if(_loc9_ != null)
                         {
-                           _loc11_ = int(_loc3_[_loc7_] + _loc9_[_loc12_]);
+                           _loc11_ = _loc3_[_loc7_] + _loc9_[_loc12_];
                         }
                         else
                         {
-                           _loc11_ = int(_loc3_[_loc7_] + this._graph.traverseCostStandard);
+                           _loc11_ = _loc3_[_loc7_] + this._graph.traverseCostStandard;
                         }
                         if(_loc2_[_loc10_] == NODE_NEW)
                         {

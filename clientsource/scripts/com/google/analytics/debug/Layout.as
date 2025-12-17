@@ -51,8 +51,8 @@ package com.google.analytics.debug
       public function init() : void
       {
          var _loc1_:int = 10;
-         var _loc2_:uint = uint(this._display.stage.stageWidth - _loc1_ * 2);
-         var _loc3_:uint = uint(this._display.stage.stageHeight - _loc1_ * 2);
+         var _loc2_:uint = this._display.stage.stageWidth - _loc1_ * 2;
+         var _loc3_:uint = this._display.stage.stageHeight - _loc1_ * 2;
          var _loc4_:Panel = new Panel("analytics",_loc2_,_loc3_);
          _loc4_.alignement = Align.top;
          _loc4_.stickToEdge = false;

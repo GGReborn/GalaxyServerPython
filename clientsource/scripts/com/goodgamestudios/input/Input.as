@@ -315,7 +315,7 @@ package com.goodgamestudios.input
       private function keyRelease(param1:KeyboardEvent) : void
       {
          this._keyState[param1.keyCode] = -1;
-         var _loc2_:int = this._bufferSize - 1;
+         var _loc2_:* = int(this._bufferSize - 1);
          while(_loc2_ > 0)
          {
             this._keyBuffer[_loc2_] = this._keyBuffer[_loc2_ - 1];

@@ -212,7 +212,7 @@ package com.flashdynamix.motion
       public function stop(param1:* = null, ... rest) : void
       {
          var _loc4_:AbstractTween = null;
-         var _loc5_:int = 0;
+         var _loc5_:* = 0;
          var _loc3_:Array = param1 is Array ? param1 : (param1 == null ? null : [param1]);
          _loc5_ = this._tweens - 1;
          while(_loc5_ >= 0)
@@ -462,7 +462,7 @@ package com.flashdynamix.motion
       
       internal function removeOverlap(param1:TweensyTimeline) : void
       {
-         var _loc2_:int = 0;
+         var _loc2_:* = 0;
          var _loc3_:AbstractTween = null;
          var _loc4_:AbstractTween = null;
          if(this != param1 && this.intersects(param1))

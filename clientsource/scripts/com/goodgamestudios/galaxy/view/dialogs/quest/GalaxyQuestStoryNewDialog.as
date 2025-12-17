@@ -60,7 +60,7 @@ package com.goodgamestudios.galaxy.view.dialogs.quest
          _loc2_.y = this.HOLDER_ORIGIN.y;
          this._activeEntry = 0;
          var _loc3_:* = false;
-         var _loc4_:int = 0;
+         var _loc4_:* = 0;
          for each(_loc5_ in param1.starterVOList)
          {
             _loc6_ = new GalaxyQuestNewDialogEntry(new QuestNewDialogEntry(),_loc5_,_loc3_);

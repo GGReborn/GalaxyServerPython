@@ -112,11 +112,11 @@ package com.goodgamestudios.galaxy.model.components.portalwarp
       
       override public function destroy() : void
       {
-         var _loc1_:int = 0;
+         var _loc1_:* = 0;
          var _loc2_:PortalWarpVO = null;
          if(this._warpList)
          {
-            _loc1_ = int(this._warpList.length - 1);
+            _loc1_ = this._warpList.length - 1;
             while(_loc1_ >= 0)
             {
                _loc2_ = this._warpList.splice(_loc1_,1)[0];

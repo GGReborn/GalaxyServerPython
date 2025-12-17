@@ -219,7 +219,7 @@ package com.goodgamestudios.galaxy.model.components.outerspace
       public function get sectorAmount() : int
       {
          var _loc2_:BasicSectorVO = null;
-         var _loc1_:int = 0;
+         var _loc1_:* = 0;
          for each(var _loc5_ in this._allSectors)
          {
             _loc2_ = _loc5_;

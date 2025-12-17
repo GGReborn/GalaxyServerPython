@@ -237,7 +237,7 @@ package com.goodgamestudios.basic.model.components
       {
          var _loc2_:int = 0;
          var _loc3_:int = 0;
-         var _loc6_:int = 0;
+         var _loc6_:* = 0;
          _loc2_ = int("A".charCodeAt(0));
          _loc3_ = int("z".charCodeAt(0));
          var _loc4_:int = _loc3_ - _loc2_ + 1;

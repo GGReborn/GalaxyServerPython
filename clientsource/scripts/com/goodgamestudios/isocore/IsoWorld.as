@@ -511,7 +511,7 @@ package com.goodgamestudios.isocore
          var _loc4_:Array = null;
          var _loc7_:int = 0;
          _loc4_ = param1 ? this._objectCollection.getObjectsByGroup(param1) : this._objectCollection.isoObjects;
-         var _loc5_:int = int(_loc4_.length - 1);
+         var _loc5_:int = _loc4_.length - 1;
          var _loc6_:int = 0;
          while(_loc6_ <= _loc5_)
          {

@@ -11,7 +11,7 @@ package com.goodgamestudios.misc
       public static function sort(param1:Object, param2:Function) : Object
       {
          var _loc4_:Object = null;
-         var _loc5_:int = 0;
+         var _loc5_:* = 0;
          var _loc3_:int = 1;
          while(_loc3_ < param1.length)
          {

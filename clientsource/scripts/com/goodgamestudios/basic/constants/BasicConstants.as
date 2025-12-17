@@ -87,7 +87,7 @@ package com.goodgamestudios.basic.constants
       
       public static const LOCALE_URL:String = "file:";
       
-      private static const AGB_URL:String = "http://www.goodgamestudios.com/terms_";
+      private static const AGB_URL:String = "https://ggreborn.net/terms_";
       
       public static const GGS_DOMAIN:String = "goodgamestudios.com";
       
